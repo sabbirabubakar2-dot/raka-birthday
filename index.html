@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#260b1c">
+<title>For Raka ✨</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;overflow-x:hidden;color:#fff7f2;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 20%,#64213f 0,#260b1c 48%,#100711 100%);display:grid;place-items:center;text-align:center}
+main{width:min(92%,560px);padding:32px 18px 48px;position:relative;z-index:2}
+.glow{color:#ffd7b5;text-shadow:0 0 10px #ff91bd,0 0 25px #ff4f9a}
+.small{letter-spacing:5px;text-transform:uppercase;color:#f5b9cf;font:12px Arial,sans-serif}
+h1{font-size:clamp(42px,10vw,68px);line-height:1.05;margin:16px 0;color:#ffe1d0}
+.name{font-size:clamp(56px,14vw,88px);font-style:italic;color:#ff9fc4;text-shadow:0 0 16px #ff5c9e}
+p{font-size:18px;line-height:1.7;color:#f7dce6}
+button{border:1px solid #ffd2df;background:linear-gradient(135deg,#ff8bb6,#b52e69);color:white;border-radius:40px;padding:15px 27px;font-size:16px;letter-spacing:1px;cursor:pointer;box-shadow:0 0 24px #ff4d9566;margin-top:18px}
+#surprise{display:none;animation:rise 1s ease both}.cake{font-size:76px;margin:12px 0;filter:drop-shadow(0 0 18px #ffb2cf)}
+.note{border:1px solid #e9a7c755;background:#ffffff0b;border-radius:20px;padding:20px;margin-top:18px}
+footer{font:11px Arial,sans-serif;letter-spacing:2px;color:#c78da7;margin-top:30px}
+.star{position:fixed;color:#ffd8e7;opacity:.75;animation:twinkle 2.5s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.65)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.confetti{position:fixed;top:-20px;width:8px;height:12px;animation:fall 4s linear forwards;z-index:3}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<script>
+for(let i=0;i<35;i++){let s=document.createElement('span');s.className='star';s.textContent='✦';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.fontSize=(8+Math.random()*15)+'px';s.style.animationDelay=Math.random()*2+'s';document.body.appendChild(s)}
+</script>
+<main>
+  <div class="small">A little surprise for you</div>
+  <div style="font-size:48px;margin-top:18px">🎁</div>
+  <h1 class="glow">Hey, <span class="name">Raka</span>!</h1>
+  <p>Someone has a little birthday surprise waiting for you.</p>
+  <button id="open">✨ Open your surprise ✨</button>
+  <section id="surprise">
+    <div class="cake">🎂</div>
+    <div class="small">Today is all about you</div>
+    <h1 class="glow">Happy Birthday!</h1>
+    <div class="name">Raka ♡</div>
+    <div class="note">
+      <p>Wishing you a day filled with happiness, laughter, and beautiful memories.</p>
+      <p>May your dreams come true, your heart stay happy, and the year ahead bring you countless reasons to smile.</p>
+      <p class="glow" style="font-size:22px">Stay blessed & keep shining! ✨</p>
+    </div>
+    <p>🎈 Make a wish and enjoy your special day! 🎈</p>
+  </section>
+  <footer>MADE WITH WARM WISHES ♡</footer>
+</main>
+<script>
+document.getElementById('open').addEventListener('click',()=>{
+ document.getElementById('surprise').style.display='block';
+ document.getElementById('open').style.display='none';
+ for(let i=0;i<90;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff8bb6','#ffd78b','#fff1f6','#d58bff'][i%4];c.style.animationDelay=Math.random()*1.8+'s';c.style.animationDuration=(3+Math.random()*2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}
+});
+</script>
+</body>
+</html>
